@@ -1,0 +1,720 @@
+{
+ "steps": 200,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "rows": [
+  {
+   "label": "Base model (no fine-tune)",
+   "held_accuracy": 0.058823529411764705,
+   "held_by_task": {
+    "past": 0.14285714285714285,
+    "plural": 0.0
+   },
+   "train_accuracy": 0.0,
+   "corpus_loss": 2.4669997504937227,
+   "trainable_params": 0,
+   "train_seconds": 0.0,
+   "checkpoint_bytes": 469882,
+   "knowledge_probe": 0.9411764705882353,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "plural.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "plural.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "plural.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "plural.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "label": "LoRA r=1, attention q,k,v,o",
+   "held_accuracy": 0.411764705882353,
+   "held_by_task": {
+    "past": 0.42857142857142855,
+    "plural": 0.5
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 2.9908950499863165,
+   "held_instruction_loss": 1.012549089282985,
+   "trainable_params": 768,
+   "trainable_fraction": 0.013353502686349173,
+   "train_seconds": 3.2239999999999993,
+   "ms_per_step": 16.1,
+   "checkpoint_bytes": 10422,
+   "optimizer_state_bytes": 12288,
+   "final_loss": 0.042537997101592735,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "bells.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "horses.",
+     "ok": true
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "owls.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "lambs.",
+     "ok": false
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.47058823529411764,
+    0.4117647058823529,
+    0.47058823529411764,
+    0.5882352941176471,
+    0.11764705882352941
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    2.8956177048467437,
+    2.9948832715387645,
+    2.8697845368957156,
+    3.1963584553249267,
+    2.9978312813254306
+   ],
+   "held_instruction_loss_per_seed": [
+    0.6932864388343569,
+    1.2400715112253806,
+    0.954545832859522,
+    0.7962926301799466,
+    1.3785490333157182
+   ],
+   "train_seconds_per_seed": [
+    3.21,
+    3.07,
+    3.12,
+    3.25,
+    3.47
+   ]
+  },
+  {
+   "label": "LoRA r=2, attention q,k,v,o",
+   "held_accuracy": 0.3882352941176471,
+   "held_by_task": {
+    "past": 0.42857142857142855,
+    "plural": 0.4
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 2.947513384584948,
+   "held_instruction_loss": 1.2978627228472175,
+   "trainable_params": 1536,
+   "trainable_fraction": 0.026707005372698347,
+   "train_seconds": 3.0120000000000005,
+   "ms_per_step": 15.1,
+   "checkpoint_bytes": 16566,
+   "optimizer_state_bytes": 24576,
+   "final_loss": 0.023864892258498478,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "frogs.",
+     "ok": true
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "seals.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "books.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "kicked.",
+     "ok": false
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.4117647058823529,
+    0.47058823529411764,
+    0.29411764705882354,
+    0.5294117647058824,
+    0.23529411764705882
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    2.872020371854559,
+    2.884207342579583,
+    3.2110175410763144,
+    2.876328776382691,
+    2.8939928910315937
+   ],
+   "held_instruction_loss_per_seed": [
+    1.2276572023821075,
+    1.185106156372257,
+    1.5942610758201892,
+    1.0546430415689305,
+    1.427646138092604
+   ],
+   "train_seconds_per_seed": [
+    3.02,
+    3.12,
+    2.96,
+    2.91,
+    3.05
+   ]
+  },
+  {
+   "label": "LoRA r=4, attention q,k,v,o",
+   "held_accuracy": 0.34117647058823525,
+   "held_by_task": {
+    "past": 0.42857142857142855,
+    "plural": 0.4
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 3.1599345181952088,
+   "held_instruction_loss": 1.153390204737485,
+   "trainable_params": 3072,
+   "trainable_fraction": 0.053414010745396694,
+   "train_seconds": 3.132,
+   "ms_per_step": 15.6,
+   "checkpoint_bytes": 28854,
+   "optimizer_state_bytes": 49152,
+   "final_loss": 0.010171212865580018,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "kites.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "killed.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "owls.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "bears.",
+     "ok": true
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.4117647058823529,
+    0.29411764705882354,
+    0.11764705882352941,
+    0.47058823529411764,
+    0.4117647058823529
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    3.007319041216103,
+    3.334658734296685,
+    3.476505820297485,
+    2.8815841877964457,
+    3.0996048073693263
+   ],
+   "held_instruction_loss_per_seed": [
+    1.1973345634938137,
+    1.1596846134664172,
+    1.625840523734483,
+    0.8159457592913417,
+    0.9681455637013711
+   ],
+   "train_seconds_per_seed": [
+    3.17,
+    3.04,
+    3.02,
+    3.09,
+    3.34
+   ]
+  },
+  {
+   "label": "LoRA r=8, attention q,k,v,o",
+   "held_accuracy": 0.31764705882352945,
+   "held_by_task": {
+    "past": 0.2857142857142857,
+    "plural": 0.2
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 3.3388991178630016,
+   "held_instruction_loss": 1.1042040505378925,
+   "trainable_params": 6144,
+   "trainable_fraction": 0.10682802149079339,
+   "train_seconds": 3.2560000000000002,
+   "ms_per_step": 16.3,
+   "checkpoint_bytes": 53430,
+   "optimizer_state_bytes": 98304,
+   "final_loss": 0.004776505291016684,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "kites.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "bears.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "owls.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "kicked.",
+     "ok": false
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.23529411764705882,
+    0.23529411764705882,
+    0.5882352941176471,
+    0.29411764705882354,
+    0.23529411764705882
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    3.309163906814376,
+    3.3082486631088153,
+    3.2132762302148365,
+    3.1928520354675554,
+    3.670954753709423
+   ],
+   "held_instruction_loss_per_seed": [
+    0.9915177824228559,
+    1.3913887577947182,
+    0.9502890407836295,
+    0.9433464077079665,
+    1.2444782639802925
+   ],
+   "train_seconds_per_seed": [
+    3.21,
+    3.12,
+    3.34,
+    3.39,
+    3.22
+   ]
+  },
+  {
+   "label": "LoRA r=4, attention q,v only",
+   "held_accuracy": 0.3764705882352941,
+   "held_by_task": {
+    "past": 0.42857142857142855,
+    "plural": 0.2
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 3.14044423574994,
+   "held_instruction_loss": 1.2046775404195755,
+   "trainable_params": 1536,
+   "trainable_fraction": 0.026707005372698347,
+   "train_seconds": 2.902,
+   "ms_per_step": 14.5,
+   "checkpoint_bytes": 14438,
+   "optimizer_state_bytes": 24576,
+   "final_loss": 0.026366005476235056,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "trees.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "killed.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "drums.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "bears.",
+     "ok": true
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.29411764705882354,
+    0.47058823529411764,
+    0.29411764705882354,
+    0.35294117647058826,
+    0.47058823529411764
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    3.030382924673378,
+    3.038197366425417,
+    3.234387781392294,
+    3.357193454306068,
+    3.0420596519525436
+   ],
+   "held_instruction_loss_per_seed": [
+    1.141563310667726,
+    1.0102013009243842,
+    1.2719688359954213,
+    1.3418515189837388,
+    1.2578027355266073
+   ],
+   "train_seconds_per_seed": [
+    2.83,
+    2.86,
+    2.97,
+    2.95,
+    2.9
+   ]
+  },
+  {
+   "label": "LoRA r=4, feed-forward only",
+   "held_accuracy": 0.1176470588235294,
+   "held_by_task": {
+    "past": 0.0,
+    "plural": 0.0
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 3.243622383386054,
+   "held_instruction_loss": 1.7028527049562647,
+   "trainable_params": 2304,
+   "trainable_fraction": 0.04006050805904752,
+   "train_seconds": 2.644,
+   "ms_per_step": 13.2,
+   "checkpoint_bytes": 20582,
+   "optimizer_state_bytes": 36864,
+   "final_loss": 0.007882406693033106,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "bells.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "killed.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "bells.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "lakes.",
+     "ok": false
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.0,
+    0.23529411764705882,
+    0.0,
+    0.11764705882352941,
+    0.23529411764705882
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    3.2631253690751767,
+    3.1009891560523393,
+    3.1449417365234416,
+    3.5868276192148207,
+    3.1222280360644903
+   ],
+   "held_instruction_loss_per_seed": [
+    1.761545816026684,
+    1.784165560997772,
+    1.5774920824610312,
+    1.8625543301115264,
+    1.5285057351843114
+   ],
+   "train_seconds_per_seed": [
+    2.58,
+    2.65,
+    2.63,
+    2.64,
+    2.72
+   ]
+  },
+  {
+   "label": "LoRA r=4, attention + feed-forward",
+   "held_accuracy": 0.29411764705882354,
+   "held_by_task": {
+    "past": 0.14285714285714285,
+    "plural": 0.4
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 3.3555544431541016,
+   "held_instruction_loss": 1.1274248701975773,
+   "trainable_params": 5376,
+   "trainable_fraction": 0.09347451880444421,
+   "train_seconds": 4.1579999999999995,
+   "ms_per_step": 20.8,
+   "checkpoint_bytes": 49414,
+   "optimizer_state_bytes": 86016,
+   "final_loss": 0.0031162003847674366,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "kites.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "worms.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "called.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "kicked.",
+     "ok": false
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.29411764705882354,
+    0.4117647058823529,
+    0.17647058823529413,
+    0.29411764705882354,
+    0.29411764705882354
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    3.331169682385168,
+    3.2561975262397147,
+    3.399354569230608,
+    3.4067493538385727,
+    3.3843010840764447
+   ],
+   "held_instruction_loss_per_seed": [
+    0.8613644074949571,
+    0.894066770897988,
+    1.1022682525383802,
+    1.4796072432584366,
+    1.2998176767981253
+   ],
+   "train_seconds_per_seed": [
+    3.89,
+    4.3,
+    4.29,
+    4.02,
+    4.29
+   ]
+  },
+  {
+   "label": "Full fine-tune (every weight)",
+   "held_accuracy": 0.31764705882352945,
+   "held_by_task": {
+    "past": 0.2857142857142857,
+    "plural": 0.4
+   },
+   "train_accuracy": 1.0,
+   "corpus_loss": 2.7495511845849716,
+   "held_instruction_loss": 1.1395250656355826,
+   "trainable_params": 57513,
+   "trainable_fraction": 1.0,
+   "train_seconds": 3.728,
+   "ms_per_step": 18.7,
+   "checkpoint_bytes": 469882,
+   "optimizer_state_bytes": 920208,
+   "final_loss": 0.003399332724899956,
+   "sample": [
+    {
+     "task": "plural",
+     "prompt": "plural of frog is ",
+     "target": "frogs.",
+     "got": "bells.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of horse is ",
+     "target": "horses.",
+     "got": "killed.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of hen is ",
+     "target": "hens.",
+     "got": "owls.",
+     "ok": false
+    },
+    {
+     "task": "plural",
+     "prompt": "plural of bear is ",
+     "target": "bears.",
+     "got": "bears.",
+     "ok": true
+    }
+   ],
+   "held_accuracy_per_seed": [
+    0.35294117647058826,
+    0.4117647058823529,
+    0.23529411764705882,
+    0.35294117647058826,
+    0.23529411764705882
+   ],
+   "train_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "corpus_loss_per_seed": [
+    2.754027974493676,
+    2.755980393097775,
+    2.727518821360059,
+    2.764801029884003,
+    2.7454277040893444
+   ],
+   "held_instruction_loss_per_seed": [
+    1.1273613043208752,
+    1.1204146616933444,
+    1.1555651701901244,
+    0.975963939933569,
+    1.3183202520400006
+   ],
+   "train_seconds_per_seed": [
+    3.71,
+    3.64,
+    3.77,
+    3.76,
+    3.76
+   ]
+  }
+ ]
+}

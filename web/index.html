@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Forge - Real LoRA Fine-tuning</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Forge &mdash; Real LoRA Fine-tuning</h1>
+  <p id="meta-line">Loading base model…</p>
+</header>
+<nav>
+  <button class="active" data-tab="train">Fine-tune</button>
+  <button data-tab="compare">Side by side</button>
+  <button data-tab="math">LoRA math</button>
+  <button data-tab="bench">Benchmark</button>
+</nav>
+<main>
+  <section class="tab active" id="tab-train">
+    <div class="card">
+      <h2>The starting point</h2>
+      <div class="sub">The base model was pretrained on plain sentences only. It knows how to inflect words in the phrasing it saw ("one hen and two <b>hens</b>.") but has never seen the instruction format ("plural of hen is <b>hens</b>.").</div>
+      <div class="metric-row">
+        <div class="metric"><div class="label">Knows it (own phrasing)</div><div class="value accent" id="m-probe">-</div></div>
+        <div class="metric"><div class="label">Base, instruction format</div><div class="value accent2" id="m-base">-</div></div>
+        <div class="metric"><div class="label">Base parameters</div><div class="value" id="m-params">-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Fine-tune it live</h2>
+      <div class="sub">Every step is a real forward and backward pass and a real Adam update on the adapter matrices A and B. Base weights stay frozen (check the LoRA math tab).</div>
+      <div class="controls">
+        <select id="sel-mode"><option value="lora">LoRA</option><option value="full">Full fine-tune</option></select>
+        <select id="sel-targets">
+          <option value="attention">attention q,k,v,o</option>
+          <option value="qv">attention q,v only</option>
+          <option value="ffn">feed-forward only</option>
+          <option value="all">attention + feed-forward</option>
+        </select>
+        <select id="sel-r"><option>1</option><option>2</option><option selected>4</option><option>8</option></select>
+        <button class="action secondary" id="btn-reset">Reset</button>
+        <button class="action" id="btn-train">Train 200 steps</button>
+        <button class="action secondary" id="btn-pause" disabled>Pause</button>
+        <span class="status" id="status"></span>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="label">Step</div><div class="value" id="m-step">0</div></div>
+        <div class="metric"><div class="label">Trainable params</div><div class="value accent" id="m-train">-</div></div>
+        <div class="metric"><div class="label">Wall clock</div><div class="value" id="m-secs">-</div></div>
+        <div class="metric"><div class="label">Loss (last 10)</div><div class="value accent2" id="m-loss">-</div></div>
+      </div>
+      <h2 style="margin-top:18px;font-size:14px;">Answer-token loss</h2>
+      <svg class="chart" id="loss-chart" style="height:180px"></svg>
+    </div>
+    <div class="card">
+      <h2>Held-out eval <span class="legend">(17 words the fine-tune never saw an instruction for)</span></h2>
+      <div class="controls"><button class="action" id="btn-eval">Evaluate now</button><span class="status" id="eval-status"></span></div>
+      <div class="metric-row" id="eval-metrics"></div>
+      <table style="margin-top:12px"><thead><tr><th>Prompt</th><th>Target</th><th>Fine-tuned answer</th><th></th></tr></thead><tbody id="eval-rows"></tbody></table>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-compare">
+    <div class="card">
+      <h2>Same prompt, base vs fine-tuned</h2>
+      <div class="sub">Greedy decoding from both models. Try a held-out word: <span id="held-words" class="legend"></span></div>
+      <div class="controls">
+        <input id="prompt" value="plural of lamb is " style="width:280px" />
+        <button class="action" id="btn-compare">Compare</button>
+      </div>
+      <div class="split">
+        <div><div class="label-sm">Base model</div><div class="mono" id="out-base">&nbsp;</div></div>
+        <div><div class="label-sm">Fine-tuned (current run)</div><div class="mono" id="out-tuned">&nbsp;</div></div>
+      </div>
+      <div class="legend" id="cmp-note" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-math">
+    <div class="card">
+      <h2>Three properties, measured on the live model</h2>
+      <div class="sub">Not asserted: computed now from the run you're looking at.</div>
+      <div class="controls"><button class="action" id="btn-check">Measure</button><span class="status" id="check-status"></span></div>
+      <div class="metric-row" id="check-metrics"></div>
+      <h2 style="margin-top:18px;font-size:14px;">Singular values of each learned update &Delta;W = (&alpha;/r)&middot;A&middot;B</h2>
+      <div class="sub">At most r can be non-zero. Bars after the r-th are the numerical floor.</div>
+      <div id="spectra"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-bench">
+    <div class="card">
+      <h2>LoRA vs full fine-tuning</h2>
+      <div class="sub" id="bench-sub">Loading…</div>
+      <table><thead><tr><th>Configuration</th><th>Trainable</th><th>Held-out acc.</th><th>Train acc.</th><th>Corpus loss (forgetting)</th><th>Checkpoint</th><th>Time</th></tr></thead><tbody id="bench-rows"></tbody></table>
+      <h2 style="margin-top:18px;font-size:14px;">Held-out accuracy</h2>
+      <div id="bench-bars"></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
